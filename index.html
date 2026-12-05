@@ -12,15 +12,16 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:'Poppins',sans-serif;color:var(--text);background:linear-gradient(135deg,var(--bg),var(--bg2),var(--bg3));background-attachment:fixed;min-height:100vh;overflow-x:hidden}
-  #cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 3rem;background:radial-gradient(circle at 20% 20%,rgba(255,110,196,.25),transparent 40%),radial-gradient(circle at 80% 70%,rgba(120,115,245,.3),transparent 45%),linear-gradient(135deg,var(--bg),var(--bg2),var(--bg3));z-index:100;transition:opacity .8s ease,transform .8s ease}
+body.cover-open, body.lock-scroll{overflow:hidden}
+  #cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 3rem;background:radial-gradient(circle at 20% 20%,rgba(255,110,196,.25),transparent 40%),radial-gradient(circle at 80% 70%,rgba(120,115,245,.3),transparent 45%),linear-gradient(135deg,var(--bg),var(--bg2),var(--bg3));z-index:100;transition:opacity .8s ease,transform .8s ease;overflow:hidden}
   #cover.hide{opacity:0;transform:scale(1.05);pointer-events:none}
-  .corner-logo{position:absolute;top:2rem;height:200px;max-width:200px;object-fit:contain;padding:0.5rem}
+  .corner-logo{position:absolute;top:2rem;height:200px;max-width:200px;object-fit:contain;padding:0.5rem;z-index:10}
   .corner-left{left:2rem}
   .corner-right{right:2rem}
   .cover-badge{display:inline-block;padding:.4rem 1rem;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--border);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:1rem;margin-bottom:1.5rem;backdrop-filter:blur(6px)}
   .cover-title{font-size:clamp(2.4rem,7vw,5rem);font-weight:800;line-height:1.25;padding-bottom:.15em;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1rem}
 
-  .cover-info{text-align:justify;background:rgba(255,255,255,.08);border:1px solid var(--border);border-radius:16px;padding:1.5rem 2rem;margin-bottom:1.5rem;backdrop-filter:blur(8px);min-width:300px}
+  .cover-info{text-align:left;background:rgba(255,255,255,.08);border:1px solid var(--border);border-radius:16px;padding:1.5rem 2rem;margin-bottom:1.5rem;backdrop-filter:blur(8px);min-width:300px}
   .cover-info p{margin:.4rem 0;font-size:1rem;color:var(--text)}
   .cover-info strong{color:var(--accent)}
   .cover-btn{padding:1rem 2.4rem;border:none;border-radius:999px;font-size:1.05rem;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 10px 40px rgba(255,110,196,.35);transition:transform .2s ease,box-shadow .2s ease}
@@ -55,7 +56,15 @@
   .pdf-frame{width:100%;height:82vh;border:none;border-radius:12px;background:#1a1a2e}
   
   footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
-  @media (max-width:600px){nav{padding:.8rem 1rem}.nav-links button{padding:.4rem .8rem;font-size:.85rem}main{padding:2rem 1rem 4rem}.corner-logo{height:150px;max-width:150px}}
+  @media (max-width:600px){
+    #cover{padding:2rem 1rem;overflow:hidden}
+    nav{padding:.2rem 1rem}
+    main{padding:2rem 1rem 4rem}
+    .corner-left{height:70px;max-width:140px;top:1rem;left:1rem;padding:0.25rem}
+    .corner-right{height:70px;max-width:140px;top:1rem;right:1rem;padding:0.25rem}
+    .cover-info{min-width:auto;width:100%;padding:1.2rem 1.5rem}
+    .cover-title{font-size:clamp(2rem,10vw,3.2rem);line-height:1.2}
+  }
   :root {
     --color-bg1: rgb(40, 0, 60);
     --color-bg2: rgb(0, 8, 40);
@@ -136,7 +145,6 @@
     <button onclick="goTo('Referencias')" data-sec="Referencias">Referencias</button>
   </div>
   </nav>
-</div>
 
 <main>
   <section id="Bienvenido">
@@ -165,7 +173,7 @@
     <h2 class="section-title"><span class="dot"></span>Perfil del Estudiante</h2>
     <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para visualizar el CV.</p>
     <div class="grid">
-      <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/2. CV/GASPARGUILLÉNCV.pdf','Hoja de vida')">
+      <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/2. CV/INGRIDGCV.pdf','Hoja de vida')">
         <h3>Hoja de vida</h3>
         <p>Curriculum vitae de Ingrid Guillen.</p>
         <span class="tag">PDF</span>
@@ -193,10 +201,10 @@
       <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para visualizar los parciales.</p>
       <div class="grid">
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/5. Parciales/PARCIAL 1 VIDEO 1.pdf','Parcial 1')">
-          <h3>Parcial 1</h3><p>Video 1.</p><span class="tag">PDF</span>
+          <h3>Parcial 1</h3><p>Análisis de Video I - Neurociencia</p><span class="tag">PDF</span>
         </div>
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/5. Parciales/PARCIAL 2 VIDEO 2.pdf','Parcial 2')">
-          <h3>Parcial 2</h3><p>Video 2.</p><span class="tag">PDF</span>
+          <h3>Parcial 2</h3><p>Análisis de Video 2 - Orientación Educativa por Competencias</p><span class="tag">PDF</span>
         </div>
       </div>
     </div>
@@ -319,34 +327,29 @@
 
 <footer>© 2026 · Ingrid Guillen · Portafolio Digital Interactivo</footer>
 <script>
-  function enterSite(){ document.getElementById('cover').classList.add('hide'); window.scrollTo({top:0,behavior:'instant'}); setTimeout(()=>{document.getElementById('cover').style.display='none'},800); }
+  document.body.classList.add('cover-open', 'lock-scroll');
+  function enterSite(){ document.getElementById('cover').classList.add('hide'); document.body.classList.remove('cover-open', 'lock-scroll'); window.scrollTo({top:0,behavior:'instant'}); setTimeout(()=>{document.getElementById('cover').style.display='none'},800); }
   function goTo(sec){ document.querySelectorAll('.nav-links button').forEach(b=>b.classList.toggle('active',b.dataset.sec===sec)); if(sec==='inicio') window.scrollTo({top:0,behavior:'smooth'}); else {const el=document.getElementById(sec); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});} }
   function openPdfModal(url,title){
     document.getElementById('pdfModalTitle').textContent=title||'PDF';
-    document.getElementById('pdfModalFrame').src=url;
+    const frame = document.getElementById('pdfModalFrame');
+    // En móvil: nueva pestaña (iframes no funcionan bien)
+    if(window.innerWidth <= 600){
+      window.open(url, '_blank');
+      return;
+    }
+    // En desktop: mostrar en iframe dentro del modal
+    frame.src = url;
     document.getElementById('pdfModal').classList.add('show');
     document.body.style.overflow='hidden';
   }
   function closePdfModal(e){
     if(e && e.target && e.target.id!=='pdfModal' && !e.target.classList.contains('pdf-modal-close')) return;
     document.getElementById('pdfModal').classList.remove('show');
-    document.getElementById('pdfModalFrame').src='';
+    const frame = document.getElementById('pdfModalFrame');
+    frame.src = ''; // limpiar iframe al cerrar
     document.body.style.overflow='';
   }
-  // Highlight nav based on scroll position (progress-bar style)
-  const sections = document.querySelectorAll('main section');
-  function updateNavOnScroll(){
-    let current = 'inicio';
-    sections.forEach(sec => {
-      const rect = sec.getBoundingClientRect();
-      if(rect.top <= 120){ current = sec.id; }
-    });
-    document.querySelectorAll('.nav-links button').forEach(b => {
-      b.classList.toggle('active', b.dataset.sec === current);
-    });
-  }
-  window.addEventListener('scroll', updateNavOnScroll);
-  updateNavOnScroll();
   // Close modal with Escape key
   document.addEventListener('keydown', (e) => {
     if(e.key === 'Escape' && document.getElementById('pdfModal').classList.contains('show')){
@@ -354,6 +357,22 @@
     }
   });
   window.enterSite=enterSite; window.goTo=goTo; window.openPdfModal=openPdfModal; window.closePdfModal=closePdfModal;
+
+  // Resaltar botón del nav según sección visible (gradiente automático)
+  const sections = document.querySelectorAll('main section');
+  function updateActiveNav(){
+    let current = null;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if(rect.top <= 150 && rect.bottom >= 150){ current = sec.id; }
+    });
+    if(!current && sections.length>0) current = sections[0].id;
+    document.querySelectorAll('.nav-links button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sec === current);
+    });
+  }
+  window.addEventListener('scroll', updateActiveNav);
+  updateActiveNav();
 </script>
 </body>
 </html>

@@ -12,7 +12,8 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:'Poppins',sans-serif;color:var(--text);background:linear-gradient(135deg,var(--bg),var(--bg2),var(--bg3));background-attachment:fixed;min-height:100vh;overflow-x:hidden}
-  #cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 3rem;background:radial-gradient(circle at 20% 20%,rgba(255,110,196,.25),transparent 40%),radial-gradient(circle at 80% 70%,rgba(120,115,245,.3),transparent 45%),linear-gradient(135deg,var(--bg),var(--bg2),var(--bg3));z-index:100;transition:opacity .8s ease,transform .8s ease}
+body.cover-open, body.lock-scroll{overflow:hidden}
+  #cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 3rem;background:radial-gradient(circle at 20% 20%,rgba(255,110,196,.25),transparent 40%),radial-gradient(circle at 80% 70%,rgba(120,115,245,.3),transparent 45%),linear-gradient(135deg,var(--bg),var(--bg2),var(--bg3));z-index:100;transition:opacity .8s ease,transform .8s ease;overflow:hidden}
   #cover.hide{opacity:0;transform:scale(1.05);pointer-events:none}
   .corner-logo{position:absolute;top:2rem;height:200px;max-width:200px;object-fit:contain;padding:0.5rem}
   .corner-left{left:2rem}
@@ -20,18 +21,31 @@
   .cover-badge{display:inline-block;padding:.4rem 1rem;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--border);font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:1rem;margin-bottom:1.5rem;backdrop-filter:blur(6px)}
   .cover-title{font-size:clamp(2.4rem,7vw,5rem);font-weight:800;line-height:1.25;padding-bottom:.15em;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1rem}
 
-  .cover-info{text-align:justify;background:rgba(255,255,255,.08);border:1px solid var(--border);border-radius:16px;padding:1.5rem 2rem;margin-bottom:1.5rem;backdrop-filter:blur(8px);min-width:300px}
+  .cover-info{text-align:left;background:rgba(255,255,255,.08);border:1px solid var(--border);border-radius:16px;padding:1.5rem 2rem;margin-bottom:1.5rem;backdrop-filter:blur(8px);min-width:300px}
   .cover-info p{margin:.4rem 0;font-size:1rem;color:var(--text)}
   .cover-info strong{color:var(--accent)}
   .cover-btn{padding:1rem 2.4rem;border:none;border-radius:999px;font-size:1.05rem;font-weight:600;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 10px 40px rgba(255,110,196,.35);transition:transform .2s ease,box-shadow .2s ease}
   .cover-btn:hover{transform:translateY(-3px);box-shadow:0 16px 45px rgba(255,110,196,.5)}
   .cover-hint{margin-top:1rem;font-size:.85rem;color:var(--muted)}
   
-  nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background:rgba(15,12,41,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:.25rem 2rem;background:rgba(15,12,41,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);height:auto}
   .logo{font-weight:800;font-size:1.2rem;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
   .nav-links{display:flex;gap:.5rem;flex-wrap:wrap}
   .nav-links button{background:transparent;border:1px solid var(--border);color:var(--text);padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-family:inherit;transition:all .2s ease}
   .nav-links button:hover,.nav-links button.active{background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent}
+  
+  /* Ocultar botones nav inactivos al hacer scroll en móvil */
+  @media (max-width:600px){
+    /* Estado normal (subiendo): todos los botones */
+    .nav-links{justify-content:center;gap:.4rem}
+    .nav-links button{font-size:.85rem;padding:.35rem .8rem;white-space:normal}
+    
+    /* Estado scrolleado (bajando): Logo izquierda | Botón activo derecha */
+    .nav-shrinked{padding:.2rem 1rem !important}
+    .nav-shrinked .nav-links{justify-content:flex-end}
+    .nav-shrinked .nav-links button:not(.active){opacity:0;pointer-events:none;transform:translateY(10px);transition:all .3s ease}
+    .nav-shrinked .nav-links button.active{opacity:1;pointer-events:auto;transform:none;margin-left:auto}
+  }
   
   main{max-width:1100px;margin:0 auto;padding:3rem 1.5rem 5rem}
   
@@ -55,7 +69,15 @@
   .pdf-frame{width:100%;height:82vh;border:none;border-radius:12px;background:#1a1a2e}
   
   footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
-  @media (max-width:600px){nav{padding:.8rem 1rem}.nav-links button{padding:.4rem .8rem;font-size:.85rem}main{padding:2rem 1rem 4rem}.corner-logo{height:150px;max-width:150px}}
+  @media (max-width:600px){
+    #cover{padding:2rem 1rem;overflow:hidden}
+    nav{padding:.2rem 1rem}
+    main{padding:2rem 1rem 4rem}
+    .corner-left{height:70px;max-width:140px;top:1rem;left:1rem;padding:0.25rem}
+    .corner-right{height:70px;max-width:140px;top:1rem;right:1rem;padding:0.25rem}
+    .cover-info{min-width:auto;width:100%;padding:1.2rem 1.5rem}
+    .cover-title{font-size:clamp(2rem,10vw,3.2rem);line-height:1.2}
+  }
   :root {
     --color-bg1: rgb(40, 0, 60);
     --color-bg2: rgb(0, 8, 40);
@@ -136,7 +158,6 @@
     <button onclick="goTo('Referencias')" data-sec="Referencias">Referencias</button>
   </div>
   </nav>
-</div>
 
 <main>
   <section id="Bienvenido">
@@ -165,7 +186,7 @@
     <h2 class="section-title"><span class="dot"></span>Perfil del Estudiante</h2>
     <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para visualizar el CV.</p>
     <div class="grid">
-      <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/2. CV/GASPARGUILLÉNCV.pdf','Hoja de vida')">
+      <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/2. CV/INGRIDGCV.pdf','Hoja de vida')">
         <h3>Hoja de vida</h3>
         <p>Curriculum vitae de Ingrid Guillen.</p>
         <span class="tag">PDF</span>
@@ -193,10 +214,10 @@
       <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para visualizar los parciales.</p>
       <div class="grid">
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/5. Parciales/PARCIAL 1 VIDEO 1.pdf','Parcial 1')">
-          <h3>Parcial 1</h3><p>Video 1.</p><span class="tag">PDF</span>
+          <h3>Parcial 1</h3><p>Análisis de Video I - Neurociencia</p><span class="tag">PDF</span>
         </div>
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/5. Parciales/PARCIAL 2 VIDEO 2.pdf','Parcial 2')">
-          <h3>Parcial 2</h3><p>Video 2.</p><span class="tag">PDF</span>
+          <h3>Parcial 2</h3><p>Análisis de Video 2 - Orientación Educativa por Competencias</p><span class="tag">PDF</span>
         </div>
       </div>
     </div>
@@ -206,40 +227,63 @@
       <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para visualizar el taller.</p>
       <div class="grid">
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/6. Talleres/Taller 1 y 2/taller n°1 y 2- Ingrid Guillén.pdf','Taller 1 y 2')">
-          <h3>Taller 1 y 2</h3><p>Evaluación de los Aprendizajes.</p><span class="tag">PDF</span>
+          <h3>Taller 1 y 2</h3><p>La evaluación de los aprendizajes es un proceso socio-cultural, participativo y
+          dinámico que, mediante una estructurada recoge diversas evidencias para fundamentar
+          juicios dialogados y tomar decisiones
+          orientadas a la mejora continua.</p><span class="tag">PDF</span>
         </div>
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/6. Talleres/Taller 3 y 4/Taller 3 y 4- Ingrid Guillén.pdf','Taller 3 y 4')">
-          <h3>Taller 3 y 4</h3><p>Evaluación de los Aprendizajes.</p><span class="tag">PDF</span>
+          <h3>Taller 3 y 4</h3><p>Ambas
+          clasificaciones se complementan, pues una misma evaluación puede describirse a la vez
+          por su función y por su temporalidad, como ocurre en varios de los ejemplos analizados en
+          el caso de Fabián.</p><span class="tag">PDF</span>
         </div>
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/6. Talleres/Taller 5 y 6/Taller 5 y 6- Ingrid Guillén.pdf','Taller 5 y 6')">
-          <h3>Taller 5 y 6</h3><p>Evaluación de los Aprendizajes.</p><span class="tag">PDF</span>
+          <h3>Taller 5 y 6</h3><p>Analicé las relaciones entre los componentes bióticos y
+          abióticos de un ecosistema, y también aprendí a cómo utilizar los Ítems de Opción Múltiple de forma eficiente."</p><span class="tag">PDF</span>
         </div>
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/6. Talleres/Taller 7 y 8/Taller 7 y 8.pdf','Taller 7 y 8')">
-          <h3>Taller 7 y 8</h3><p>Evaluación de los Aprendizajes.</p><span class="tag">PDF</span>
+          <h3>Taller 7 y 8</h3><p>Se construyó la lista de cotejo con el formato de una columna por cada aspecto observable. Inclusive que el concepto más general es Evaluación, del cual se desprende, según su referente, la
+          Evaluación nomotética, apreciando así la estructura general.</p><span class="tag">PDF</span>
         </div>
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/6. Talleres/Taller 9 y 10/Taller 9 y 10.pdf','Taller 9 y 10')">
-          <h3>Taller 9 y 10</h3><p>Evaluación de los Aprendizajes.</p><span class="tag">PDF</span>
+          <h3>Taller 9 y 10</h3><p>Conocí la metodología para definir Las Rúbricas de Evaluación y cómo calcular la calificación. La
+          evaluación constituye uno de los procesos más estudiados dentro de las ciencias de la
+          educación, porque de ella depende, en buena medida, la calidad con la que se toman
+          decisiones sobre el proceso de enseñanza-aprendizaje. </p><span class="tag">PDF</span>
         </div>
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/6. Talleres/Taller 11 y 12/Taller 11 y 12.pdf','Taller 11 y 12')">
-          <h3>Taller 11 y 12</h3><p>Evaluación de los Aprendizajes.</p><span class="tag">PDF</span>
+          <h3>Taller 11 y 12</h3><p>La importancia de la correcta Escritura y Evaluación de un ensayo académico es fundamental para lograr inducir a nuestros futuros alumnos a razonar, elaborar, investigar, logrando así generar tesis de calidad.
+            Además que, existen metodologías dinámicas para aprender, como son los Kahoot!, Google Forms, Quizziz, entre otros.
+          </p><span class="tag">PDF</span>
         </div>
       </div>
     </div>
+
     <div style="margin-top:2rem">
       <h3 style="margin-bottom:.8rem">Presentación del Libro</h3>
       <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para visualizar la presentación.</p>
       <div class="grid">
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/7. Presentación del Libro/Jane Eyre y pensamiento crítico.pdf','Presentación del Libro')">
-          <h3>Presentación del Libro</h3><p>Jane Eyre y pensamiento crítico.</p><span class="tag">PDF</span>
+          <h3>Presentación del Libro</h3><p>Jane Eyre y pensamiento crítico. Novela de Charlotte Brontë (1847)
+          Una voz propia ante el deber y la norma.
+          Independencia en un mundo que la niega.
+          Amor y ética en conflicto constante.
+          De la sumisión a la igualdad elegida.
+          </p><span class="tag">PDF</span>
         </div>
       </div>
     </div>
+
     <div style="margin-top:2rem">
-      <h3 style="margin-bottom:.8rem">Diario Reflexivo</h3>
+      <h3 style="margin-bottom:.8rem">Diarios Reflexivos</h3>
       <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para visualizar el diario.</p>
       <div class="grid">
         <div class="card pdf-card" onclick="openPdfModal('AssetsPDF/8. Diario Reflexivo/DIARIO REFLEXIVO 1 - Ingrid Guillén.pdf','Diario Reflexivo')">
-          <h3>Diario Reflexivo 1</h3><p>Ingrid Guillén.</p><span class="tag">PDF</span>
+          <h3>Diario Reflexivo 1</h3><p> La neuropedagogía y la neurociencia en
+          la actualidad es un tema muy valorado el cual nos invita a nosotros los
+          docentes ver a los alumnos como un todo de manera íntegra siendo así
+          un aprendizaje para la vida.</p><span class="tag">PDF</span>
         </div>
       </div>
     </div>
@@ -257,22 +301,22 @@
 
   <section id="Referencias">
     <h2 class="section-title"><span class="dot"></span>Referencias Bibliográficas</h2>
-    <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para reproducir el video.</p>
+    <p style="color:var(--muted);margin-bottom:1.2rem">Haz clic en la tarjeta para reproducir los videos proporcionados por el docente.</p>
     <div class="grid">
       <div class="card">
-        <h3>🎥 Análisis de Video I - Neurociencia</h3>
+        <h3>Análisis de Video I - Neurociencia</h3>
         <p>Redes 110: El alma está en la red del cerebro - neurociencia</p>
         <a href="https://www.youtube.com/watch?v=jgTH2Sb5pys&authuser=1" target="_blank" style="color:var(--accent); text-decoration:none; display:block;">▶ Ver video en YouTube</a>
         <span class="tag">Video</span>
       </div>
       <div class="card">
-        <h3>🎥 Análisis de Video 2 - Orientación Educativa por Competencias</h3>
+        <h3>Análisis de Video 2 - Orientación Educativa por Competencias</h3>
         <p>Aprendizaje por Competencias</p>
         <a href="https://drive.google.com/file/d/1aG3SpVMObS0FF_a9BXOJRXKgnjgwL6Nx/view?usp=classroom_web&authuser=1" target="_blank" style="color:var(--accent); text-decoration:none; display:block;">▶ Ver en Google Drive</a>
         <span class="tag">Video</span>
       </div>
       <div class="card">
-        <h3>🎥 Video sobre Orientación por Competencias</h3>
+        <h3>Análisis de Video 2 - Orientación Educativa por Competencias</h3>
         <p>De la evaluación tradicional a la basada en competencias</p>
         <a href="https://www.youtube.com/watch?v=tSWnBhtHwbI&authuser=1" target="_blank" style="color:var(--accent); text-decoration:none; display:block;">▶ Ver video en YouTube</a>
         <span class="tag">Video</span>
@@ -296,9 +340,15 @@
 
 <footer>© 2026 · Ingrid Guillen · Portafolio Digital Interactivo</footer>
 <script>
-  function enterSite(){ document.getElementById('cover').classList.add('hide'); window.scrollTo({top:0,behavior:'instant'}); setTimeout(()=>{document.getElementById('cover').style.display='none'},800); }
+  document.body.classList.add('cover-open', 'lock-scroll');
+  function enterSite(){ document.getElementById('cover').classList.add('hide'); document.body.classList.remove('cover-open', 'lock-scroll'); window.scrollTo({top:0,behavior:'instant'}); setTimeout(()=>{document.getElementById('cover').style.display='none'},800); }
   function goTo(sec){ document.querySelectorAll('.nav-links button').forEach(b=>b.classList.toggle('active',b.dataset.sec===sec)); if(sec==='inicio') window.scrollTo({top:0,behavior:'smooth'}); else {const el=document.getElementById(sec); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});} }
   function openPdfModal(url,title){
+    // En móvil: abrir PDF/video en nueva pestaña (iframes no funcionan bien en móvil)
+    if(window.innerWidth <= 600){
+      window.open(url, '_blank');
+      return;
+    }
     document.getElementById('pdfModalTitle').textContent=title||'PDF';
     document.getElementById('pdfModalFrame').src=url;
     document.getElementById('pdfModal').classList.add('show');
@@ -310,8 +360,11 @@
     document.getElementById('pdfModalFrame').src='';
     document.body.style.overflow='';
   }
-  // Highlight nav based on scroll position (progress-bar style)
+  // Highlight nav based on scroll position + shrink on mobile
   const sections = document.querySelectorAll('main section');
+  let lastScrollY = window.scrollY;
+  let isMobile = window.innerWidth <= 600;
+  
   function updateNavOnScroll(){
     let current = 'inicio';
     sections.forEach(sec => {
@@ -321,8 +374,19 @@
     document.querySelectorAll('.nav-links button').forEach(b => {
       b.classList.toggle('active', b.dataset.sec === current);
     });
+
+    if(isMobile){
+      const nav = document.querySelector('nav');
+      if(window.scrollY > lastScrollY && window.scrollY > 80){
+        nav.classList.add('nav-shrinked');
+      } else if(window.scrollY < lastScrollY || window.scrollY <= 80){
+        nav.classList.remove('nav-shrinked');
+      }
+    }
+    lastScrollY = window.scrollY;
   }
   window.addEventListener('scroll', updateNavOnScroll);
+  window.addEventListener('resize', ()=>{ isMobile = window.innerWidth <= 600; });
   updateNavOnScroll();
   // Close modal with Escape key
   document.addEventListener('keydown', (e) => {
